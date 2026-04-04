@@ -11,9 +11,10 @@ use LWP::RobotUA;
 use WWW::RobotRules;
 use URI;
 
-my $start_url = qw{ http://www.sattmann.de/ };
+my $start_url = qw{ https://www.carsten-traeger.de/ };
 
 my $pattern = '';
+my $ignore = '?share=';
 my $host = URI->new(URI->new($start_url)->canonical)->host;
 
 my %url_seen;
@@ -52,6 +53,7 @@ do {
 		#say 4;
 		next if length $pattern > 0 && index($url,$pattern) < 0;
 		#say 5;
+		next if length $ignore > 0 && index($url,$ignore) >= 0;
 		push(@links, ($url));
 		
 		say ++$count . "/$more $url";

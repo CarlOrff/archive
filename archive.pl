@@ -822,7 +822,7 @@ foreach my $url ( @urls ) {
 
     ### TO DO. save various URL shapes here
     my %urls;
-	$urls{ $url }++;
+    $urls{ $url }++;
     $urls{ bare_url( $url ) }++;
 
 
@@ -952,27 +952,27 @@ if ($opts{l}) {
 
         say "\nsaving linked documents:";
 
-		say scalar keys %linked;
+        say scalar keys %linked;
         grep { delete( $linked{ $_ } ) if $_ !~ /^https?:\/\/\w/ } keys %linked;
-		say scalar keys %linked;
+        say scalar keys %linked;
         grep { delete( $linked{ $_ } ) if url_is_blacklisted( $_ ) } keys %linked;
-		say scalar keys %linked;
+        say scalar keys %linked;
 
         if ($opts{Y}) {
             my $ycb = WWW::YaCyBlacklist->new( { use_regex => 1 } );
             $ycb->read_from_files( split /\s+/, $opts{Y} );
             say $ycb->length . ' YaCy blacklist patterns loaded.';
             grep { delete $linked{ $_ } } $ycb->find_matches( keys %linked );
-			say scalar keys %linked;
+            say scalar keys %linked;
         }
 
         my $lrun = 0;
 
         foreach my $linked (keys %linked) {
-			
-			my $uu = URI::URL->new( $linked );
-			$uu->frag( undef );
-			my $uuu = $uu->as_string;
+            
+            my $uu = URI::URL->new( $linked );
+            $uu->frag( undef );
+            my $uuu = $uu->as_string;
 
             next if exists( $urls_seen{ $uuu } );
 
@@ -1006,7 +1006,7 @@ sub bare_url {
     elsif ( $_host =~ /(\A|\.)lemonde\.fr$/ )        { $_query =~ s/(\A|[&;])lmd_[a-z]+=[^&]*//g }    # Le Monde
     elsif ( $_host =~ /(\A|\.)elpais\.com$/ )        { $_query =~ s/(\A|[&;])ssm=[^&]*// }            # El País
     elsif ( $_host =~ /(\A|\.)youtube(-nocookie)?\.com$/ ) { $_query =~ s/(\A|[&;])featured=[^&]*// } # Youtube
-	elsif ( $_host =~ /(\A|\.)yahoo\.com$/ ) { $_query =~ s/(\A|[&;])guc(counter|e_\w+)=[^&]*//g }    # Yahoo
+    elsif ( $_host =~ /(\A|\.)yahoo\.com$/ ) { $_query =~ s/(\A|[&;])guc(counter|e_\w+)=[^&]*//g }    # Yahoo
     elsif ( $_host =~ /(\A|\.)ingram-braun\.net$/ )  { $_query =~ s/(\A|[&;])ib_[a-z]+=[^&]*//g }     # me
 
     $_query =~ s/(\A|[&;])(g(ad_|c)|h(sa?)?_)\w+=[^&]*//g if $_query =~ /(\A|[&;])(g(ad_source|c[_l]id)|h(sa)?_\w+)=/; # Google Ads
@@ -1258,8 +1258,8 @@ sub init_blacklist {
                 'path'  => qr/(\.g$|^\/comment\/frame\/)/,
                 'query' => '',
         },
-		# https://docs.bsky.app/docs/advanced-guides/intent-links
-		'BlueSky' => {
+        # https://docs.bsky.app/docs/advanced-guides/intent-links
+        'BlueSky' => {
                 'host'  => 'bsky.app',
                 'path'  => '/intent/compose',
                 'query' => qr/(\A|[;&])text=/,
@@ -1599,7 +1599,7 @@ sub init_blacklist {
                 'path'  => '/faves',
                 'query' => '',
         },
-		'Threads' => {
+        'Threads' => {
                 'host'  => 'www.threads.net',
                 'path'  => '/intent/post',
                 'query' => qr/(\A|[;&])text=/,
@@ -1673,6 +1673,11 @@ sub init_blacklist {
         'WhatsApp 2' => {
                 'host'  => 'wa.me',
                 'path'  => '',
+                'query' => '',
+        },
+        'Wikipedia' => {
+                'host'  => qr/(\A|\.)wiki[mp]edia.org$/,
+                'path'  => qr/^\/w\//,
                 'query' => '',
         },
         'Wiley 1' => {
