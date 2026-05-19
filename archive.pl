@@ -318,20 +318,21 @@ foreach my $url ( @urls ) {
 
     # fetch URL
 
-    my $r = $lwp->request(HTTP::Request->new(($opts{F}) ? 'HEAD' : 'GET' => $url ));
+    #my $r = $lwp->request(HTTP::Request->new(($opts{F}) ? 'HEAD' : 'GET' => $url ));
+	my $r = $lwp->request(HTTP::Request->new( 'GET' => $url ));
 
     my $success = $r->is_success;
     my $mime = $r->header('content-type');
     my $length;
-    my $content;
+    my $content = encode('UTF-8', $r->decoded_content, Encode::FB_CROAK);
 
     if ($opts{F}) {
         
-        if (!$success) {
+        if ($success == 0) {
 
             $content = get_firefox($url);
             $mime = 'text/html';
-            $success = !$r->is_success;
+            $success = !$success;
         }
         elsif ($mime =~ /html$/) {
             
@@ -339,10 +340,10 @@ foreach my $url ( @urls ) {
         }
         else {
 
-            $r = $lwp->request(HTTP::Request->new( GET => $url ));
-            $success = $r->is_success;
-            $mime = $r->header('content-type');
-            $content = encode('UTF-8', $r->decoded_content, Encode::FB_CROAK);
+            #$r = $lwp->request(HTTP::Request->new( GET => $url ));
+            #$success = $r->is_success;
+            #$mime = $r->header('content-type');
+            #$content = encode('UTF-8', $r->decoded_content, Encode::FB_CROAK);
         }
 
     }
@@ -1698,7 +1699,7 @@ sub init_blacklist {
         'WordPress 2' => {
                 'host'  => '',
                 'path'  => '',
-                'query' => qr/(\A|[;&])share=(facebook|email|instagram|jetpack-whatsapp|linkedin|mastodon|nextdoor|pinterest|pocket|print|reddit|telegram|tumblr|twitter|x)\b/,
+                'query' => qr/(\A|[;&])share=(facebook|email|google-plus-1|instagram|jetpack-whatsapp|linkedin|mastodon|nextdoor|pinterest|pocket|print|reddit|telegram|tumblr|twitter|x)\b/,
         },
         'WordPress 3' => {
                 'host'  => 'widgets.wp.com',
