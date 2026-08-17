@@ -11,7 +11,7 @@ use LWP::RobotUA;
 use WWW::RobotRules;
 use URI;
 
-my $start_url = qw{ https://example.com/ };
+my $start_url = qw{ https://archaeotopos.de.tl/Publikationen.htm };
 
 my $pattern = '';
 my $ignore = '?share=';

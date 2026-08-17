@@ -1600,7 +1600,12 @@ sub init_blacklist {
                 'path'  => '/faves',
                 'query' => '',
         },
-        'Threads' => {
+        'Threads 1' => {
+                'host'  => 'threads.net',
+                'path'  => '/intent/post',
+                'query' => qr/(\A|[;&])text=/,
+        },
+		'Threads 2' => {
                 'host'  => 'www.threads.net',
                 'path'  => '/intent/post',
                 'query' => qr/(\A|[;&])text=/,
@@ -1677,8 +1682,8 @@ sub init_blacklist {
                 'query' => '',
         },
         'Wikipedia' => {
-                'host'  => qr/(\A|\.)wiki[mp]edia.org$/,
-                'path'  => qr/^\/w\//,
+                'host'  => qr/(\A|\.)wiki([mp]edia|data).org$/,
+                'path'  => qr/^\/(w|api|trap)\//,
                 'query' => '',
         },
         'Wiley 1' => {
