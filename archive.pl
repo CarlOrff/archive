@@ -1704,7 +1704,7 @@ sub init_blacklist {
         'WordPress 2' => {
                 'host'  => '',
                 'path'  => '',
-                'query' => qr/(\A|[;&])share=(facebook|email|google-plus-1|instagram|jetpack-whatsapp|linkedin|mastodon|nextdoor|pinterest|pocket|print|reddit|telegram|tumblr|twitter|x)\b/,
+                'query' => qr/(\A|[;&])share=(bluesky|email|facebook||google-plus-1|instagram|jetpack-whatsapp|linkedin|mastodon|nextdoor|pinterest|pocket|print|reddit|telegram|tumblr|twitter|x)\b/,
         },
         'WordPress 3' => {
                 'host'  => 'widgets.wp.com',

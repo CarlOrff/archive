@@ -11,10 +11,10 @@ use LWP::RobotUA;
 use WWW::RobotRules;
 use URI;
 
-my $start_url = qw{ https://archaeotopos.de.tl/Publikationen.htm };
+my $start_url = qw{ https://naturheilpraxis-lehr.de/ };
 
 my $pattern = '';
-my $ignore = '?share=';
+my $ignore = '';
 my $host = URI->new(URI->new($start_url)->canonical)->host;
 
 my %url_seen;
